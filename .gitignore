@@ -1,0 +1,4 @@
+texts/
+languages.csv
+!data/languages.csv
+__pycache__/

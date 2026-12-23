@@ -1,0 +1,423 @@
+{
+ "documento": "Regulation (EU) 2024/1689",
+ "contadores": {
+  "openai": {
+   "nome": "OpenAI",
+   "usado_em": "o200k_base, do GPT-4o ao GPT-5"
+  },
+  "google": {
+   "nome": "Google",
+   "usado_em": "Gemma 4"
+  },
+  "mistral": {
+   "nome": "Mistral",
+   "usado_em": "Mistral Large 4"
+  },
+  "meta": {
+   "nome": "Meta",
+   "usado_em": "Muse Glimmer 1.5 e Llama 4"
+  },
+  "deepseek": {
+   "nome": "DeepSeek",
+   "usado_em": "DeepSeek V4.1"
+  },
+  "zai": {
+   "nome": "Z.ai",
+   "usado_em": "GLM 5.3"
+  },
+  "qwen": {
+   "nome": "Qwen",
+   "usado_em": "Qwen 3"
+  },
+  "claude": {
+   "nome": "Claude",
+   "usado_em": "Claude 4.7 em diante"
+  }
+ },
+ "linguas": {
+  "en": {
+   "nome": "Inglês",
+   "name": "English",
+   "palavras": 90483,
+   "caracteres": 582489,
+   "tokens": {
+    "openai": 110769,
+    "google": 115094,
+    "mistral": 111989,
+    "meta": 110718,
+    "deepseek": 110721,
+    "zai": 111294,
+    "qwen": 115034,
+    "claude": 172844
+   }
+  },
+  "sv": {
+   "nome": "Sueco",
+   "name": "Swedish",
+   "palavras": 83029,
+   "caracteres": 589094,
+   "tokens": {
+    "openai": 161265,
+    "google": 168128,
+    "mistral": 171452,
+    "meta": 151818,
+    "deepseek": 185287,
+    "zai": 178899,
+    "qwen": 191796,
+    "claude": 242831
+   }
+  },
+  "da": {
+   "nome": "Dinamarquês",
+   "name": "Danish",
+   "palavras": 81654,
+   "caracteres": 595494,
+   "tokens": {
+    "openai": 166010,
+    "google": 176901,
+    "mistral": 176766,
+    "meta": 167164,
+    "deepseek": 193682,
+    "zai": 186943,
+    "qwen": 200117,
+    "claude": 255480
+   }
+  },
+  "nl": {
+   "nome": "Holandês",
+   "name": "Dutch",
+   "palavras": 92951,
+   "caracteres": 648452,
+   "tokens": {
+    "openai": 142404,
+    "google": 166994,
+    "mistral": 131982,
+    "meta": 151612,
+    "deepseek": 178325,
+    "zai": 178128,
+    "qwen": 194358,
+    "claude": 275409
+   }
+  },
+  "de": {
+   "nome": "Alemão",
+   "name": "German",
+   "palavras": 82405,
+   "caracteres": 648315,
+   "tokens": {
+    "openai": 141168,
+    "google": 147719,
+    "mistral": 130531,
+    "meta": 135727,
+    "deepseek": 170365,
+    "zai": 162940,
+    "qwen": 186359,
+    "claude": 303588
+   }
+  },
+  "fr": {
+   "nome": "Francês",
+   "name": "French",
+   "palavras": 101802,
+   "caracteres": 659033,
+   "tokens": {
+    "openai": 144637,
+    "google": 150715,
+    "mistral": 137890,
+    "meta": 143257,
+    "deepseek": 167464,
+    "zai": 163392,
+    "qwen": 176942,
+    "claude": 246381
+   }
+  },
+  "es": {
+   "nome": "Espanhol",
+   "name": "Spanish",
+   "palavras": 107397,
+   "caracteres": 667429,
+   "tokens": {
+    "openai": 137719,
+    "google": 140130,
+    "mistral": 133299,
+    "meta": 134412,
+    "deepseek": 160316,
+    "zai": 153869,
+    "qwen": 169019,
+    "claude": 250254
+   }
+  },
+  "it": {
+   "nome": "Italiano",
+   "name": "Italian",
+   "palavras": 96014,
+   "caracteres": 638590,
+   "tokens": {
+    "openai": 155243,
+    "google": 149093,
+    "mistral": 127293,
+    "meta": 139093,
+    "deepseek": 166550,
+    "zai": 163613,
+    "qwen": 182136,
+    "claude": 254582
+   }
+  },
+  "pt": {
+   "nome": "Português",
+   "name": "Portuguese",
+   "palavras": 101821,
+   "caracteres": 640951,
+   "tokens": {
+    "openai": 137095,
+    "google": 145324,
+    "mistral": 129683,
+    "meta": 135297,
+    "deepseek": 160973,
+    "zai": 160274,
+    "qwen": 172706,
+    "claude": 247222
+   }
+  },
+  "ro": {
+   "nome": "Romeno",
+   "name": "Romanian",
+   "palavras": 97710,
+   "caracteres": 659247,
+   "tokens": {
+    "openai": 177749,
+    "google": 175604,
+    "mistral": 183683,
+    "meta": 155067,
+    "deepseek": 206538,
+    "zai": 191394,
+    "qwen": 212396,
+    "claude": 264582
+   }
+  },
+  "pl": {
+   "nome": "Polonês",
+   "name": "Polish",
+   "palavras": 83018,
+   "caracteres": 619907,
+   "tokens": {
+    "openai": 182797,
+    "google": 169178,
+    "mistral": 207982,
+    "meta": 145646,
+    "deepseek": 188993,
+    "zai": 190582,
+    "qwen": 209277,
+    "claude": 291598
+   }
+  },
+  "cs": {
+   "nome": "Tcheco",
+   "name": "Czech",
+   "palavras": 79304,
+   "caracteres": 542142,
+   "tokens": {
+    "openai": 174236,
+    "google": 170336,
+    "mistral": 190675,
+    "meta": 156963,
+    "deepseek": 190712,
+    "zai": 198554,
+    "qwen": 245561,
+    "claude": 245716
+   }
+  },
+  "sk": {
+   "nome": "Eslovaco",
+   "name": "Slovak",
+   "palavras": 79569,
+   "caracteres": 560307,
+   "tokens": {
+    "openai": 185203,
+    "google": 181255,
+    "mistral": 198671,
+    "meta": 167371,
+    "deepseek": 215839,
+    "zai": 220961,
+    "qwen": 246917,
+    "claude": 272091
+   }
+  },
+  "sl": {
+   "nome": "Esloveno",
+   "name": "Slovenian",
+   "palavras": 79134,
+   "caracteres": 535422,
+   "tokens": {
+    "openai": 161534,
+    "google": 174149,
+    "mistral": 181812,
+    "meta": 170514,
+    "deepseek": 201031,
+    "zai": 200738,
+    "qwen": 209868,
+    "claude": 255263
+   }
+  },
+  "hr": {
+   "nome": "Croata",
+   "name": "Croatian",
+   "palavras": 81186,
+   "caracteres": 561635,
+   "tokens": {
+    "openai": 169506,
+    "google": 173200,
+    "mistral": 182669,
+    "meta": 177327,
+    "deepseek": 211078,
+    "zai": 211639,
+    "qwen": 221068,
+    "claude": 265007
+   }
+  },
+  "bg": {
+   "nome": "Búlgaro",
+   "name": "Bulgarian",
+   "palavras": 91696,
+   "caracteres": 620112,
+   "tokens": {
+    "openai": 190674,
+    "google": 182800,
+    "mistral": 184259,
+    "meta": 164263,
+    "deepseek": 219526,
+    "zai": 200077,
+    "qwen": 252410,
+    "claude": 229790
+   }
+  },
+  "el": {
+   "nome": "Grego",
+   "name": "Greek",
+   "palavras": 96190,
+   "caracteres": 659148,
+   "tokens": {
+    "openai": 224822,
+    "google": 234582,
+    "mistral": 249012,
+    "meta": 210609,
+    "deepseek": 297120,
+    "zai": 259574,
+    "qwen": 566423,
+    "claude": 422855
+   }
+  },
+  "hu": {
+   "nome": "Húngaro",
+   "name": "Hungarian",
+   "palavras": 77950,
+   "caracteres": 635321,
+   "tokens": {
+    "openai": 213037,
+    "google": 199978,
+    "mistral": 217597,
+    "meta": 174491,
+    "deepseek": 245102,
+    "zai": 230111,
+    "qwen": 270576,
+    "claude": 293575
+   }
+  },
+  "fi": {
+   "nome": "Finlandês",
+   "name": "Finnish",
+   "palavras": 64370,
+   "caracteres": 620847,
+   "tokens": {
+    "openai": 182690,
+    "google": 201303,
+    "mistral": 207499,
+    "meta": 184850,
+    "deepseek": 226725,
+    "zai": 222457,
+    "qwen": 245068,
+    "claude": 322321
+   }
+  },
+  "et": {
+   "nome": "Estoniano",
+   "name": "Estonian",
+   "palavras": 65253,
+   "caracteres": 566119,
+   "tokens": {
+    "openai": 174840,
+    "google": 189352,
+    "mistral": 193134,
+    "meta": 182749,
+    "deepseek": 221623,
+    "zai": 217872,
+    "qwen": 228783,
+    "claude": 280507
+   }
+  },
+  "lv": {
+   "nome": "Letão",
+   "name": "Latvian",
+   "palavras": 71923,
+   "caracteres": 544268,
+   "tokens": {
+    "openai": 193412,
+    "google": 206673,
+    "mistral": 192324,
+    "meta": 180651,
+    "deepseek": 237551,
+    "zai": 243836,
+    "qwen": 252603,
+    "claude": 285714
+   }
+  },
+  "lt": {
+   "nome": "Lituano",
+   "name": "Lithuanian",
+   "palavras": 73037,
+   "caracteres": 567785,
+   "tokens": {
+    "openai": 187148,
+    "google": 192390,
+    "mistral": 190650,
+    "meta": 177138,
+    "deepseek": 224931,
+    "zai": 230805,
+    "qwen": 240238,
+    "claude": 290579
+   }
+  },
+  "mt": {
+   "nome": "Maltês",
+   "name": "Maltese",
+   "palavras": 77421,
+   "caracteres": 639717,
+   "tokens": {
+    "openai": 214299,
+    "google": 250655,
+    "mistral": 220166,
+    "meta": 260184,
+    "deepseek": 266465,
+    "zai": 257798,
+    "qwen": 265404,
+    "claude": 355449
+   }
+  },
+  "ga": {
+   "nome": "Irlandês",
+   "name": "Irish",
+   "palavras": 103970,
+   "caracteres": 673722,
+   "tokens": {
+    "openai": 220079,
+    "google": 254605,
+    "mistral": 240692,
+    "meta": 245973,
+    "deepseek": 281296,
+    "zai": 277778,
+    "qwen": 285423,
+    "claude": 350976
+   }
+  }
+ }
+}
