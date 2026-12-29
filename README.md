@@ -71,13 +71,41 @@ Raw counts: [data/languages.csv](data/languages.csv) and [data/languages.json](d
 | Qwen | Qwen 3 |
 | Claude | The tokenizer that arrived with Claude Opus 4.7, measured on Claude Haiku 5.5 |
 
+## Code, JSON, ids and 11 more languages
+
+The law is prose. We also counted 38 short samples: 12 kinds of content an agent reads, 11 languages outside the EU in two texts each (a Wikipedia article and the Universal Declaration of Human Rights), and four strings built to be bad. Characters per token, so a lower number means more tokens:
+
+| Sample | Claude | OpenAI | Google | Qwen |
+|---|---|---|---|---|
+| Python source | 3.11 | 4.65 | 4.06 | 4.66 |
+| `CLAUDE.md` of a small repo | 2.64 | 4.20 | 3.97 | 4.22 |
+| JSON from an API, minified | 2.32 | 3.68 | 2.89 | 3.41 |
+| CSV with dates and amounts | 1.71 | 1.99 | 1.19 | 1.23 |
+| UUIDs | 1.36 | 1.55 | 1.10 | 1.13 |
+| Hindi, Wikipedia article | 1.42 | 2.95 | 3.54 | 1.09 |
+| Japanese, Wikipedia article | 1.00 | 1.20 | 1.65 | 1.42 |
+
+- Claude is not always the highest. On the CSV, the UUIDs and the SHA-256 hashes, Google and Qwen use more tokens than Claude does.
+- Claude can use more tokens than the text has UTF-8 bytes. One ligature (`ﬃ`) per line, 400 times, is 1,600 bytes and 2,400 tokens. If someone else can write the text, count it.
+
+All 38 samples in eight tokenizers, plus OpenAI's older `cl100k_base`: [data/content-kinds.csv](data/content-kinds.csv). The texts are in [samples/](samples/), except four source files that the script downloads at a fixed commit. To count them again and compare with the CSV:
+
+```sh
+git clone https://github.com/ValorBrain/llm-token-tax && cd llm-token-tax
+uv run content_kinds.py
+```
+
+What to do with these numbers in a context budget: [Characters ÷ 4 undercounts Claude tokens](https://docs.valorbrain.com.br/en/docs/guides/characters-per-token-claude?utm_source=github&utm_medium=community&utm_campaign=llm-token-tax).
+
 ## How we counted
 
 The text is [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj), the EU AI Act, which has the same legal force in every language. We took it from the EU Publications Office, removed the HTML and collapsed the whitespace. The English version has 90,483 words.
 
 The open tokenizers ran locally. For Claude, we sent the text in blocks of 20,000 words, read the input tokens billed and subtracted what an empty message costs.
 
-To run it again:
+The 38 samples were counted on December 28 and 29, 2026. For Claude we sent each one twice to Claude Haiku 5.5 through Claude Code, read the input tokens it reported and subtracted the same prompt without the sample. Both runs gave the same number.
+
+To run the law again:
 
 ```sh
 uv run token_tax.py fetch    # 24 files into texts/
@@ -88,6 +116,7 @@ uv run token_tax.py table languages.csv
 ## What this does not tell you
 
 - One law is not every text. On Portuguese chat messages, tables and code, the distance between Claude and OpenAI went from 31% to 82%.
+- Each of the 38 samples is one short text, and another one gives another number. Between the Wikipedia article and the Universal Declaration, Claude's characters per token changed by less than 8% in ten of the 11 languages, and by 19% in Amharic (0.78 and 0.63). That Amharic text puts the old separator `፡` between words. With spaces in its place, it gives 0.81.
 - Tokens are not quality. A model that uses more of them can still be the cheaper one per correct answer.
 - Tokens are not price either. Multiply by the price of the model you use.
 
@@ -97,6 +126,6 @@ Open an issue with the file and the tokenizer, or send a pull request with a new
 
 ## License
 
-Code under [MIT](LICENSE). Data and charts under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), credited to "Valor Digital, The token tax, December 2026". The law itself is published by the European Union and is not in this repository.
+Code under [MIT](LICENSE). Data and charts under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), credited to "Valor Digital, The token tax, December 2026". The law itself is published by the European Union and is not in this repository. The texts in `samples/` keep their own licenses, listed in [samples/README.md](samples/README.md).
 
 Made by [Valor Digital](https://valor.digital/en/), the company behind [ValorBrain](https://valorbrain.si/), a shared memory for people and AI agents.
