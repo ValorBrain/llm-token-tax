@@ -1,0 +1,60 @@
+bfc8f983871dcadf0492578d9ab72d951b34c19c 2026-10-30 add `versionchanged` for ctx signature change
+d04a0c15a83c78186cf31dc5d226b3110321b9e5 2026-10-30 fix example typo
+f2ef7a553e800989f5e7c4ed4487dfd011c6dd40 2026-10-30 werkzeug 3.2 compat
+d086db856be187255b8ec61ef409357393020f32 2026-10-07 fix typing
+329c32b916938d33fec41f40eb7ed854bf0b3e2b 2026-10-07 fix dev
+41cb747cd5a9b43da43bf809ad974722542603db 2026-10-07 fix link
+728c5e440af704a786384159184f695cf04ecbe7 2026-10-07 drop support for Python 3.10 (#6168)
+7689f98403e2c0b0bc8d1031e60f8cff2620e86a 2026-10-07 drop support for Python 3.10
+d73fa1cdcbd8b1465c151db8924ba58b1dd14e35 2026-09-08 fix docs ref
+d318b683471101618febed18996405ad26462110 2026-08-16 explain seek
+2a8a38b051fc248865730bf3511bf2e2ea325e81 2026-08-11 support query in methodview
+d8eaaba824655046958d1a97f11780de460c3271 2026-08-11 add `app.query` route decorator (#6133)
+89992954ec71b594b1b911f98977cdc8ad46a057 2026-08-11 add app.query route decorator
+3596b1ab61cea85edb8970e83ff61daa073facf8 2026-08-11 add entry
+05e9c6bd630ecf4ec0ec884b1fc7901663737bc7 2026-08-11 Fix `.partition(":")` usage on potential IPv6 addresses (#6096)
+7203feabf723edae0286ae5dc64fec8ac4c91735 2026-08-11 Fix IPv6 server name parsing
+de8429ffda8cfb54db175529e2bae72a24e1fa7e 2026-08-11 Fix IPv6 session transactions
+514fc6b3e8402e4c646d5284e97a4f0ab50a7c4b 2026-08-11 Merge branch 'stable'
+81798b406f97ffe4795d2c9fc18db7db744a96dc 2026-08-11 fix typos
+8b4fd5d18611e63080b826ecfefe8659dba7d2e4 2026-08-10 use header properties
+6a2f545bfd8ed31e19066a299296917e034aca58 2026-07-30 Merge branch 'stable'
+30d1c5d6fcbd62d9e902209d7a207f7510e9f5dc 2026-07-30 test Python 3.15
+ff6fa22f4d961a28567db11430208b964620f511 2026-07-30 update dependencies
+548994ea0c61465574cbfdd636a894a692f54b94 2026-07-30 Replace the use of private `monkeypatch` fixture API (#6095)
+5ce121dd841e2dc2594d0ed3954278f4101d3521 2026-07-30 Replace the use of private `monkeypatch` fixture API
+8285adf5a4f572dbf7a0a3b8f3a96ca0b19c50a4 2026-06-10 update dev dependencies
+36e4a824f340fdee7ed50937ba8e7f6bc7d17f81 2026-05-31 Any for  CertParamType type
+954f5684e4841aad84a8eec7ace7b81a0d3f6831 2026-05-18 update dev dependencies
+9fcd34c9f3065640bd1cd86234216ca068633fb9 2026-05-13 Merge branch 'stable'
+1d49747264554dee31f5627d4249d09aaaeced39 2026-05-13 update flask-mongoengine link
+7374c85ddefc3f4b177a698ab9f0cbb6a5c0b392 2026-05-02 remove leftover setuptools
+dcbede0cb00df32e7f1895e19e37d5f40a75d1f6 2026-05-01 autoescape selection uses case-insensitive comparison (#6013)
+9368fb3f3c52d74534d14c1bef03c79c103356cd 2026-05-01 case-insensitive comparison
+06ea505ce2b2042af26e96d35ebf159af7c0869d 2026-05-01 separate copy per call
+2ac89889f4cc330eabd50f295dcef02828522c69 2026-04-08 Merge branch 'stable'
+689362089edd09b6d68f7cfe99075e1345e0fede 2026-04-08 fix typo
+258d68b6ff5e2244386540f48b48bab90d6ab827 2026-04-05 Merge branch 'stable'
+a31e6b73469cb2bf7eb8f70b5ff21f710fd2e23c 2026-04-05 remove werkzeug host tests
+e4e4bf6543ac1f132afddb1ffd0bf02bea4c93f7 2026-04-05 Merge branch 'stable'
+b21425d6df207fec0c47e9563faa10a2819984ca 2026-04-05 reduce venv size
+83dbcb222a65a87741c9d96bb183f34528149269 2026-04-03 update dev dependencies
+7ef2946fb5151b745df30201b8c27790cac53875 2026-03-24 remove unicode host test (#5962)
+91c6b3fecf36b1f04554e57cc4060ccb737a445d 2026-03-24 remove unicode host test
+4cae5d8e411b1e69949d8fae669afeacbd3e5908 2026-03-08 Merge branch 'stable'
+a197702e2cbcdd43c0d09296b3cea02efe16e407 2026-03-08 update dev dependencies
+4774385abdc04d3b0d02dcbed6543bc100f23f6e 2026-03-08 add zizmor to scan workflows (#5945)
+560c119e3dc33b35b9c57172fae521d99c2a1421 2026-03-08 add zizmor to scan workflows
+3a9d54f3da1de540adfdf6f1e2dea6fc0006e15d 2026-03-04 Merge branch 'stable'
+a29f88ce6f2f9843bd6fcbbfce1390a2071965d6 2026-03-04 document that headers must be set before streaming
+c34d6e81fd8e405e6d4178bf24b364918811ef17 2026-02-19 all teardown callbacks are called despite errors (#5928)
+fbb6f0bc4c60a0bada0e03c3480d0ccf30a3c1df 2026-02-19 all teardown callbacks are called despite errors
+7b0088693ece1bd3a9238a6fdf56ed8df7a4d43b 2026-02-19 fix typing
+a411a2434b09d9cbaa4074232b2c247d591bb655 2026-02-19 add back opening session on context push
+daca74d93a0edc458e618136de7d14803f06bc28 2026-02-18 Merge branch 'stable'
+f00ad424ee3b050d382cc5b4aabb18afbb5e4ae7 2026-02-18 release version 3.1.3 (#5924)
+22d924701a6ae2e4cd01e9a15bbaf3946094af65 2026-02-18 release version 3.1.3
+089cb86dd22bff589a4eafb7ab8e42dc357623b4 2026-02-18 Merge commit from fork
+c17f379390731543eea33a570a47bd4ef76a54fa 2026-02-18 request context tracks session access
+27be9338405382445a7cb01151e084559b98d602 2026-02-18 start version 3.1.3
+d98eb69a354158252854ed4a5c9778e03d089191 2026-02-12 revert cli test change
