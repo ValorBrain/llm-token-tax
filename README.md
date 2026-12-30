@@ -90,6 +90,8 @@ The law is prose. We also counted 45 short samples: 12 kinds of content an agent
 
 Tool output is what an agent pastes back into its own context:
 
+![Bar chart: Claude tokens for each OpenAI token on seven tool outputs, from 1.95 on a git diff to 1.23 on a git log. On JSON logs, text logs and the git log, Gemma 4 uses more than Claude](data/tool-output.png)
+
 | Sample | Claude | OpenAI | Google | Qwen | Claude tokens for each OpenAI token |
 |---|---|---|---|---|---|
 | Git diff | 1.97 | 3.83 | 2.94 | 3.73 | 1.95 |
@@ -100,7 +102,7 @@ Tool output is what an agent pastes back into its own context:
 | Log lines with timestamp and request id | 1.61 | 2.01 | 1.41 | 1.48 | 1.25 |
 | Git log with full commit hashes | 1.77 | 2.19 | 1.49 | 1.50 | 1.23 |
 
-- Logs and hashes are short on characters per token in every tokenizer here. On the plain log lines and the git log, Google and Qwen use more tokens than Claude.
+- Logs and hashes are short on characters per token in every tokenizer here. On the plain log lines and the git log, Google and Qwen use more tokens than Claude. On the JSON logs, Google does too.
 - The diff, the traceback and the pytest output are close to 4 characters per token on OpenAI and close to 2 on Claude. An estimate of characters ÷ 4 that works on OpenAI gives about half of the Claude count.
 
 All 45 samples in eight tokenizers, plus OpenAI's older `cl100k_base`: [data/content-kinds.csv](data/content-kinds.csv). The texts are in [samples/](samples/), except four source files that the script downloads at a fixed commit. To count them again and compare with the CSV:
