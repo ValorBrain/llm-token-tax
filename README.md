@@ -71,9 +71,9 @@ Raw counts: [data/languages.csv](data/languages.csv) and [data/languages.json](d
 | Qwen | Qwen 3 |
 | Claude | The tokenizer that arrived with Claude Opus 4.7, measured on Claude Haiku 5.5 |
 
-## Code, JSON, ids and 11 more languages
+## Code, JSON, ids, tool output and 11 more languages
 
-The law is prose. We also counted 38 short samples: 12 kinds of content an agent reads, 11 languages outside the EU in two texts each (a Wikipedia article and the Universal Declaration of Human Rights), and four strings built to be bad. Characters per token, so a lower number means more tokens:
+The law is prose. We also counted 45 short samples: 12 kinds of content an agent reads, seven kinds of tool output, 11 languages outside the EU in two texts each (a Wikipedia article and the Universal Declaration of Human Rights), and four strings built to be bad. Characters per token, so a lower number means more tokens:
 
 | Sample | Claude | OpenAI | Google | Qwen |
 |---|---|---|---|---|
@@ -88,7 +88,22 @@ The law is prose. We also counted 38 short samples: 12 kinds of content an agent
 - Claude is not always the highest. On the CSV, the UUIDs and the SHA-256 hashes, Google and Qwen use more tokens than Claude does.
 - Claude can use more tokens than the text has UTF-8 bytes. One ligature (`ﬃ`) per line, 400 times, is 1,600 bytes and 2,400 tokens. If someone else can write the text, count it.
 
-All 38 samples in eight tokenizers, plus OpenAI's older `cl100k_base`: [data/content-kinds.csv](data/content-kinds.csv). The texts are in [samples/](samples/), except four source files that the script downloads at a fixed commit. To count them again and compare with the CSV:
+Tool output is what an agent pastes back into its own context:
+
+| Sample | Claude | OpenAI | Google | Qwen | Claude tokens for each OpenAI token |
+|---|---|---|---|---|---|
+| Git diff | 1.97 | 3.83 | 2.94 | 3.73 | 1.95 |
+| Python traceback | 2.05 | 3.83 | 2.96 | 3.46 | 1.87 |
+| pytest output, four failures | 2.12 | 3.71 | 3.11 | 3.48 | 1.75 |
+| Search results, `path:line:text` | 2.64 | 3.79 | 3.12 | 3.52 | 1.44 |
+| JSON logs with request, trace and span ids | 1.96 | 2.55 | 1.86 | 1.97 | 1.30 |
+| Log lines with timestamp and request id | 1.61 | 2.01 | 1.41 | 1.48 | 1.25 |
+| Git log with full commit hashes | 1.77 | 2.19 | 1.49 | 1.50 | 1.23 |
+
+- Logs and hashes are short on characters per token in every tokenizer here. On the plain log lines and the git log, Google and Qwen use more tokens than Claude.
+- The diff, the traceback and the pytest output are close to 4 characters per token on OpenAI and close to 2 on Claude. An estimate of characters ÷ 4 that works on OpenAI gives about half of the Claude count.
+
+All 45 samples in eight tokenizers, plus OpenAI's older `cl100k_base`: [data/content-kinds.csv](data/content-kinds.csv). The texts are in [samples/](samples/), except four source files that the script downloads at a fixed commit. To count them again and compare with the CSV:
 
 ```sh
 git clone https://github.com/ValorBrain/llm-token-tax && cd llm-token-tax
@@ -103,7 +118,9 @@ The text is [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1
 
 The open tokenizers ran locally. For Claude, we sent the text in blocks of 20,000 words, read the input tokens billed and subtracted what an empty message costs.
 
-The 38 samples were counted on December 28 and 29, 2026. For Claude we sent each one twice to Claude Haiku 5.5 through Claude Code, read the input tokens it reported and subtracted the same prompt without the sample. Both runs gave the same number.
+The first 38 samples were counted on December 28 and 29, 2026. For Claude we sent each one twice to Claude Haiku 5.5 through Claude Code, read the input tokens it reported and subtracted the same prompt without the sample. Both runs gave the same number.
+
+The seven tool outputs were counted on December 30. That day the prompt without the sample changed size between calls, by 860 tokens, so we measured it before and after each sample, read every sample at least three times and kept the number that came back three times.
 
 To run the law again:
 
@@ -116,7 +133,7 @@ uv run token_tax.py table languages.csv
 ## What this does not tell you
 
 - One law is not every text. On Portuguese chat messages, tables and code, the distance between Claude and OpenAI went from 31% to 82%.
-- Each of the 38 samples is one short text, and another one gives another number. Between the Wikipedia article and the Universal Declaration, Claude's characters per token changed by less than 8% in ten of the 11 languages, and by 19% in Amharic (0.78 and 0.63). That Amharic text puts the old separator `፡` between words. With spaces in its place, it gives 0.81.
+- Each of the 45 samples is one short text, and another one gives another number. Between the Wikipedia article and the Universal Declaration, Claude's characters per token changed by less than 8% in ten of the 11 languages, and by 19% in Amharic (0.78 and 0.63). That Amharic text puts the old separator `፡` between words. With spaces in its place, it gives 0.81.
 - Tokens are not quality. A model that uses more of them can still be the cheaper one per correct answer.
 - Tokens are not price either. Multiply by the price of the model you use.
 

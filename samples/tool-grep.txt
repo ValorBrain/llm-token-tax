@@ -1,0 +1,71 @@
+src/flask/__init__.py:12:from .globals import session as session
+src/flask/app.py:37:from .globals import session
+src/flask/app.py:44:from .sessions import SecureCookieSessionInterface
+src/flask/app.py:45:from .sessions import SessionInterface
+src/flask/app.py:216:        "SESSION_COOKIE_NAME": "session",
+src/flask/app.py:245:    #: the session interface to use.  By default an instance of
+src/flask/app.py:246:    #: :class:`~flask.sessions.SecureCookieSessionInterface` is used here.
+src/flask/app.py:249:    session_interface: SessionInterface = SecureCookieSessionInterface()
+src/flask/app.py:497:            # request, session and g are normally added with the
+src/flask/app.py:501:            session=session,
+src/flask/app.py:598:        This injects request, session, config and g into the template
+src/flask/app.py:1466:        if not self.session_interface.is_null_session(ctx._get_session()):
+src/flask/app.py:1467:            self.session_interface.save_session(self, ctx._get_session(), response)
+src/flask/app.py:1566:        :data:`.session`, :data:`g`, and :data:`.current_app` become available.
+src/flask/app.py:1581:        :data:`.session`, :data:`g`, and :data:`.current_app` become available.
+src/flask/ctx.py:22:    from .sessions import SessionMixin
+src/flask/ctx.py:170:    If the task will access ``session``, be sure to do so in the parent as well
+src/flask/ctx.py:171:    so that the ``Vary: cookie`` header will be set. Modifying ``session`` in
+src/flask/ctx.py:185:                # flask.session like you would otherwise in the view function.
+src/flask/ctx.py:219:    If a request context is active, the :data:`.request` and :data:`.session`
+src/flask/ctx.py:283:    :param session: The session data this context represents. If not given,
+src/flask/ctx.py:296:        The session is loaded the first time it is accessed, rather than when
+src/flask/ctx.py:305:        session: SessionMixin | None = None,
+src/flask/ctx.py:321:        self._session: SessionMixin | None = session
+src/flask/ctx.py:360:            The current session data is used instead of reloading the original data.
+src/flask/ctx.py:367:            session=self._session,
+src/flask/ctx.py:381:    def _get_session(self) -> SessionMixin:
+src/flask/ctx.py:382:        """Open the session if it is not already open for this request context."""
+src/flask/ctx.py:386:        if self._session is None:
+src/flask/ctx.py:387:            si = self.app.session_interface
+src/flask/ctx.py:388:            self._session = si.open_session(self.app, self.request)
+src/flask/ctx.py:390:            if self._session is None:
+src/flask/ctx.py:391:                self._session = si.make_null_session(self.app)
+src/flask/ctx.py:393:        return self._session
+src/flask/ctx.py:396:    def session(self) -> SessionMixin:
+src/flask/ctx.py:397:        """The session object associated with this context. Accessed through
+src/flask/ctx.py:398:        :data:`.session`. Only available in request contexts, otherwise raises
+src/flask/ctx.py:401:        session = self._get_session()
+src/flask/ctx.py:402:        session.accessed = True
+src/flask/ctx.py:403:        return session
+src/flask/ctx.py:437:            # Open the session at the moment that the request context is available.
+src/flask/ctx.py:438:            # This allows a custom open_session method to use the request context.
+src/flask/ctx.py:439:            self._get_session()
+src/flask/ctx.py:441:            # Match the request URL after loading the session, so that the
+src/flask/ctx.py:442:            # session is available in custom URL converters.
+src/flask/globals.py:12:    from .sessions import SessionMixin
+src/flask/globals.py:60:session: SessionMixinProxy = LocalProxy(  # type: ignore[assignment]
+src/flask/globals.py:61:    _cv_app, "session", unbound_message=_no_req_msg
+src/flask/helpers.py:21:from .globals import session
+src/flask/helpers.py:67:    request context. This keeps :data:`.request`, :data:`.session`, and :data:`.g`
+src/flask/helpers.py:79:    if the generator will access ``session``, be sure to do so in the view as
+src/flask/helpers.py:81:    session in the generator, as the ``Set-Cookie`` header will already be sent.
+src/flask/helpers.py:328:    flashed message from the session and to display it to the user,
+src/flask/helpers.py:343:    #     session.setdefault('_flashes', []).append((category, message))
+src/flask/helpers.py:345:    # This assumed that changes made to mutable structures in the session are
+src/flask/helpers.py:346:    # always in sync with the session object, which is not true for session
+src/flask/helpers.py:348:    flashes = session.get("_flashes", [])
+src/flask/helpers.py:350:    session["_flashes"] = flashes
+src/flask/helpers.py:363:    """Pulls all flashed messages from the session and returns them.
+src/flask/helpers.py:393:        flashes = session.pop("_flashes") if "_flashes" in session else []
+src/flask/helpers.py:614:    # module or a main module without path (interactive sessions), go
+src/flask/json/tag.py:6:types. :class:`~flask.sessions.SecureCookieSessionInterface` uses this
+src/flask/json/tag.py:7:to serialize the session data, but it may be useful in other places. It
+src/flask/json/tag.py:20:identify the type. The session serializer processes dicts first, so
+src/flask/json/tag.py:41:    app.session_interface.serializer.register(TagOrderedDict, index=0)
+src/flask/sansio/app.py:217:    #: date of a permanent session.  The default is 31 days which makes a
+src/flask/sansio/app.py:218:    #: permanent session survive for roughly one month.
+src/flask/sansio/app.py:223:    permanent_session_lifetime = ConfigAttribute[timedelta](
+src/flask/sansio/scaffold.py:472:        to load the logged in user from the session.
+src/flask/sansio/scaffold.py:478:                if "user_id" in session:
+src/flask/sansio/scaffold.py:479:                    g.user = db.session.get(session["user_id"])

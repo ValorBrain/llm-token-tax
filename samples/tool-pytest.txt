@@ -1,0 +1,83 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/orders-api
+collected 6 items
+
+tests/test_pricing.py .FF.FF                                             [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_total_with_discount ___________________________
+
+    def test_total_with_discount():
+>       assert total(LINES, discount=10) == Decimal("40.30")
+E       AssertionError: assert Decimal('40.32') == Decimal('40.30')
+E        +  where Decimal('40.32') = total([{'price': '19.90', 'quantity': 2}, {'price': '5.00', 'quantity': 1}], discount=10)
+E        +  and   Decimal('40.30') = Decimal('40.30')
+
+tests/test_pricing.py:15: AssertionError
+_______________________ test_total_rejects_missing_price _______________________
+
+    def test_total_rejects_missing_price():
+        with pytest.raises(ValueError):
+>           total([{"quantity": 1}])
+
+tests/test_pricing.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pricing.py:5: in total
+    amount = sum(Decimal(line["price"]) * line["quantity"] for line in lines)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <list_iterator object at 0x71d60b039c00>
+
+>   amount = sum(Decimal(line["price"]) * line["quantity"] for line in lines)
+                         ^^^^^^^^^^^^^
+E   KeyError: 'price'
+
+pricing.py:5: KeyError
+_______________________ test_parse_quantity[1,000-1000] ________________________
+
+text = '1,000', expected = 1000
+
+    @pytest.mark.parametrize("text,expected", [("3", 3), ("1,000", 1000), ("", 0)])
+    def test_parse_quantity(text, expected):
+>       assert parse_quantity(text) == expected
+               ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pricing.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '1,000'
+
+    def parse_quantity(text):
+>       return int(text)
+               ^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: '1,000'
+
+pricing.py:10: ValueError
+___________________________ test_parse_quantity[-0] ____________________________
+
+text = '', expected = 0
+
+    @pytest.mark.parametrize("text,expected", [("3", 3), ("1,000", 1000), ("", 0)])
+    def test_parse_quantity(text, expected):
+>       assert parse_quantity(text) == expected
+               ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pricing.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = ''
+
+    def parse_quantity(text):
+>       return int(text)
+               ^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: ''
+
+pricing.py:10: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_pricing.py::test_total_with_discount - AssertionError: asse...
+FAILED tests/test_pricing.py::test_total_rejects_missing_price - KeyError: 'p...
+FAILED tests/test_pricing.py::test_parse_quantity[1,000-1000] - ValueError: i...
+FAILED tests/test_pricing.py::test_parse_quantity[-0] - ValueError: invalid l...
+========================= 4 failed, 2 passed in 0.02s ==========================

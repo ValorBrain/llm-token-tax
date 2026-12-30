@@ -3,7 +3,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["tiktoken>=0.9", "tokenizers==0.21.4", "huggingface_hub<1"]
 # ///
-"""Token counts for code, JSON, ids, 11 more languages in two texts each and four hostile strings, checked against data/content-kinds.csv.
+"""Token counts for code, JSON, ids, tool output, 11 more languages in two texts each and four hostile strings, checked against data/content-kinds.csv.
 
   uv run content_kinds.py          counts every sample again and lists what differs from the published file
   uv run content_kinds.py table    characters per token for each sample, from the published file; counts nothing
