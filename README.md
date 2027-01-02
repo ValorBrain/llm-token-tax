@@ -114,6 +114,34 @@ uv run content_kinds.py
 
 What to do with these numbers in a context budget: [Characters ÷ 4 undercounts Claude tokens](https://docs.valorbrain.com.br/en/docs/guides/characters-per-token-claude?utm_source=github&utm_medium=community&utm_campaign=llm-token-tax).
 
+## JSON, YAML, CSV, XML and TOON
+
+[TOON](https://github.com/toon-format/toon) writes JSON data as indented tables to save tokens. Its benchmark counts with OpenAI's tokenizer only, so we took the eight datasets it uses, kept fewer rows, and counted every format in the same eight tokenizers.
+
+On nested data the answer changes with the model. For the orders and the config file, minified JSON is the shorter one in seven tokenizers and TOON is the shorter one on Claude.
+
+Tokens in TOON compared with the same data in JSON (minus means TOON uses fewer):
+
+| Dataset | Claude, minified JSON | OpenAI, minified JSON | Google, minified JSON | Qwen, minified JSON | Claude, indented JSON | OpenAI, indented JSON |
+|---|---|---|---|---|---|---|
+| Employees | −41% | −37% | −29% | −32% | −57% | −61% |
+| Daily metrics | −54% | −36% | −26% | −27% | −68% | −59% |
+| GitHub repositories | −33% | −23% | −18% | −17% | −45% | −42% |
+| Feature flags | −48% | −33% | −26% | −23% | −59% | −54% |
+| Contacts with address and plan | −41% | −42% | −37% | −39% | −58% | −66% |
+| Orders with items | **−10%** | +5% | +6% | +5% | −34% | −34% |
+| One config file | **−5%** | +6% | +14% | +7% | −33% | −35% |
+| Event logs, some with a nested error | +6% | +20% | +19% | +18% | −18% | −15% |
+
+- Minified JSON saves less on Claude. Removing the indentation takes off 18% to 30% of the tokens there, and 24% to 41% on OpenAI.
+- YAML and minified JSON are close on Claude, from 1% fewer tokens in YAML to 12% more. On OpenAI, YAML takes 15% to 27% more.
+- The five datasets that fit a table are shorter in TOON than in JSON in all eight tokenizers. Three of them also fit in a CSV, and CSV is the shortest of all: TOON takes 1% to 9% more.
+- The event logs, where 65 of the 150 rows carry an extra object, are shorter in minified JSON in all eight.
+
+These are token counts. We did not test whether a model answers better or worse from each format. TOON's README has [its own accuracy benchmark](https://github.com/toon-format/toon#benchmarks).
+
+All 43 counts: [data/formats.csv](data/formats.csv). The texts come from TOON's own generators and encoders at a fixed commit. [format_samples.ts](format_samples.ts) writes them again and checks each one against the SHA-256 in the CSV; the commands are at the top of the file.
+
 ## How we counted
 
 The text is [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj), the EU AI Act, which has the same legal force in every language. We took it from the EU Publications Office, removed the HTML and collapsed the whitespace. The English version has 90,483 words.
@@ -123,6 +151,8 @@ The open tokenizers ran locally. For Claude, we sent the text in blocks of 20,00
 The first 38 samples were counted on December 28 and 29, 2026. For Claude we sent each one twice to Claude Haiku 5.5 through Claude Code, read the input tokens it reported and subtracted the same prompt without the sample. Both runs gave the same number.
 
 The seven tool outputs were counted on December 30. That day the prompt without the sample changed size between calls, by 860 tokens, so we measured it before and after each sample, read every sample at least three times and kept the number that came back three times.
+
+The 43 data format texts were counted on January 2, 2027, with the empty prompt measured before and after each one. When it moved in between, we threw the reading away. A second count of every text gave the same numbers.
 
 To run the law again:
 
